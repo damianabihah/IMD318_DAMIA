@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url('damia/b8dd85758e5aa204725a2f1021c32382.jpg');
+            background-size: cover;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .background-overlay {
+            display: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .hero-title {
+            background: linear-gradient(90deg, #fff1f5, #ffd6ec, #ebfe94);
+            border-radius: 15px;
+            padding: 15px;
+            font-family: 'Poppins', sans-serif;
+            color: #804a4a;
+            font-size: 2rem;
+            font-weight: 600;
+            width: 70%;
+            margin: 20px auto;
+            box-shadow: 0 4px 10px rgba(255, 145, 77, 0.25);
+        }
+
+        .hero-subtitle {
+            display: none;
+        }
+
+        .summary-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 60px rgba(255, 145, 77, 0.25);
+            animation: fadeIn 1s ease 0.4s both;
+        }
+
+        .summary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #C71585;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: rgb(137, 201, 141);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: rgb(251, 235, 193);
+            color: #333;
+            transition: background 0.3s ease;
+        }
+
+        tr:hover td {
+            background: rgb(255, 245, 220);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(255, 145, 77, 0.25);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #C71585;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffc1f3, #ff914d, #ffc1f3);
+            border-radius: 2px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .item-card {
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .item-card:nth-child(1) {
+            background: rgba(255, 182, 193, 0.6);
+        }
+
+        .item-card:nth-child(2) {
+            background: rgba(255, 223, 186, 0.6);
+        }
+
+        .item-card:nth-child(3) {
+            background: rgba(255, 255, 186, 0.6);
+        }
+
+        .item-card:nth-child(4) {
+            background: rgba(255, 200, 150, 0.6);
+        }
+
+        .item-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 145, 77, 0.3);
+            border-color: #ff914d;
+        }
+
+        .item-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #C71585, #FF1493);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            font-size: 1.4rem;
+            color: #D2691E;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .item-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .media-container {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        audio, video {
+            width: 100%;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .item-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .item-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-button {
+            display: block;
+            width: auto;
+            margin: 40px auto 20px auto;
+            background: transparent;
+            color: transparent;
+            padding: 0;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: none;
+            transition: none;
+            z-index: 1000;
+            position: relative;
+        }
+
+        .nav-button img {
+            height: 38px;
+            display: block;
+            margin-left: auto;
+        }
+
+        .nav-button:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-button {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .items-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="hero-section">
+        <div class="hero-title">MY FAVORITE</div>
+    </div>
+
+    <div class="container">
+        <div class="summary-card">
+            <h2 class="summary-title">Quick Overview</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Music/Artists</th>
+                        <th>Movies/Series</th>
+                        <th>Food/Drinks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Wali Band</td>
+                        <td>Alice in Borderland</td>
+                        <td>Ayam Gepuk</td>
+                    </tr>
+                    <tr>
+                        <td>Armada</td>
+                        <td>Wednesday</td>
+                        <td>Dumpling</td>
+                    </tr>
+                    <tr>
+                        <td>Dadali</td>
+                        <td>Emily in Paris</td>
+                        <td>Coffee</td>
+                    </tr>
+                    <tr>
+                        <td>Hyper Act</td>
+                        <td>Bridgerton</td>
+                        <td>Sushi</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Music & Artists</h2>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-number">I</div>
+                    <h3 class="item-title">Repvblik</h3>
+                    <p class="item-description">An Indonesian pop band known for their catchy melodies and heartfelt lyrics that always lift my mood</p>
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">II</div>
+                    <h3 class="item-title">Armada</h3>
+                    <p class="item-description">A beloved Indonesian band whose romantic songs and emotional ballads never fail to touch my heart</p>
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">III</div>
+                    <h3 class="item-title">Dadali</h3>
+                    <p class="item-description">Their powerful vocals and meaningful lyrics make every song an unforgettable experience</p>
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">IV</div>
+                    <h3 class="item-title">Hyper Act</h3>
+                    <p class="item-description">An energetic band with upbeat tracks that are perfect for dancing and having fun</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Movies & Series</h2>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-number">I</div>
+                    <h3 class="item-title">Alice in Borderland</h3>
+                    <p class="item-description">A thrilling survival series with mind-bending games and intense action that keeps me on the edge of my seat</p>
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">II</div>
+                    <h3 class="item-title">Wednesday</h3>
+                    <p class="item-description">A darkly comedic series featuring the iconic Wednesday Addams with her witty humor and mysterious adventures</p>
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">III</div>
+                    <h3 class="item-title">Emily in Paris</h3>
+                    <p class="item-description">A feel-good show about fashion, friendship, and finding yourself in the city of love</p>
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">IV</div>
+                    <h3 class="item-title">Bridgerton</h3>
+                    <p class="item-description">A stunning period drama filled with romance, drama, and gorgeous costumes that transport me to another era</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Food & Drinks</h2>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-number">I</div>
+                    <h3 class="item-title">Ayam Gepuk</h3>
+                    <p class="item-description">Crispy fried chicken with spicy sambal that's absolutely irresistible and full of flavor</p>
+                    <img src="damia/set-nasi-ayam-gepuk-1718875173046.jpg" alt="Ayam Gepuk">
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">II</div>
+                    <h3 class="item-title">Dumpling</h3>
+                    <p class="item-description">Soft, juicy and crispy dumplings filled with savory goodness that make the perfect comfort food</p>
+                    <img src="damia/Vegetable-Dumplings-1-on-plate.webp" alt="Dumpling">
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">III</div>
+                    <h3 class="item-title">Coffee</h3>
+                    <p class="item-description">My daily essential that gives me energy and warmth, perfect for starting the day or relaxing</p>
+                    <img src="damia/Caramel-Iced-Coffee-recipe-500x500.jpg" alt="Coffee">
+                </div>
+
+                <div class="item-card">
+                    <div class="item-number">IV</div>
+                    <h3 class="item-title">Sushi</h3>
+                    <p class="item-description">Fresh, delicate, and beautifully presented rolls that are both healthy and delicious</p>
+                    <img src="damia/sushi-kakkoii.jpeg" alt="Sushi">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="index.html"><img src="damia/button.png" height="38" style="float:right"></a>    
+</body>
+</html>
